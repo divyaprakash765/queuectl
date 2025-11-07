@@ -108,7 +108,7 @@ const workersHandler = async count => {
 					job.state = 'dead';
 					console.log(`${job.id} failed permanently and move to deadJobs`);
 					deadJobs.push(job);
-                    const updatedJobs = job.filter(j=>j.state !== "dead");
+                    const updatedJobs = jobs.filter(j=>j.state !== "dead");
                     fs.writeFileSync("job.json",JSON.stringify(updatedJobs));
 					fs.writeFileSync("deadJob.json", JSON.stringify(deadJobs));
 				} else {
@@ -142,6 +142,8 @@ const workersHandler = async count => {
 			if (!job) {
 				return;
 			}
+             job.state = 'processing';
+             fs.writeFileSync(filePath, JSON.stringify(jobs));
 			activeProcess++;
             activeWorkersCount(activeProcess);
 			runJob(job);
