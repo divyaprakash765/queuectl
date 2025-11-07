@@ -108,7 +108,7 @@ const workersHandler = async count => {
 					job.state = 'dead';
 					console.log(`${job.id} failed permanently and move to deadJobs`);
 					deadJobs.push(job);
-                    const updatedJobs = jobs.filter(j=>j.state !== "dead");
+                    const updatedJobs = job.filter(j=>j.state !== "dead");
                     fs.writeFileSync("job.json",JSON.stringify(updatedJobs));
 					fs.writeFileSync("deadJob.json", JSON.stringify(deadJobs));
 				} else {
@@ -206,6 +206,7 @@ const retryDeadJob = (jobId)=>{
             const updatedDeadJobs = deadJobs.filter(d => d.id !== jobId);
             job.attempts = 0;
             job.state = "pending";
+            job.updated_at = new Date();
           jobs.push(job);
           fs.writeFileSync("job.json",JSON.stringify(jobs));
           fs.writeFileSync("deadJob.json",JSON.stringify(updatedDeadJobs));
