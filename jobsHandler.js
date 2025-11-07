@@ -4,7 +4,6 @@ import fs, { readFileSync } from 'fs';
 const filePath = 'job.json';
 const stopFile = 'stop.json';
 const deadJobs = [];
-
     const showHelp = () => {
     const reset = "\x1b[0m";
     const cyan = "\x1b[36m";
@@ -30,13 +29,8 @@ const CreateJob = (job) => {
 	job.updated_at = new Date();
 	let jobs = [];
 	if (fs.existsSync(filePath)) {
-		try {
 			const data = fs.readFileSync(filePath, 'utf-8');
 			jobs = JSON.parse(data);
-		} catch (error) {
-			console.error('Invalid JSON in jobs.json,starting fresh');
-			jobs = [];
-		}
 	}
 	for (const j of jobs) {
 		if (j.id === job.id) {
